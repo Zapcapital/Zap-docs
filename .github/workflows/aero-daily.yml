@@ -36,7 +36,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install --disable-pip-version-check requests eth-abi eth-utils jsonschema
+        run: pip install --disable-pip-version-check requests eth-abi eth-utils "eth-hash[pycryptodome]" jsonschema
 
       - name: Build snapshot (public files only)
         env:
