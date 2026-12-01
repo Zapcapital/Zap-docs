@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zap Capital: USDC Hurdle (paid x402 data)</title>
+<meta name="description" content="Paid daily comparison of market-wide Aero allocator fee yield versus Base USDC supply rates. $0.02 for all pools, $0.01 for one pool, USDC on Base via x402.">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;line-height:1.6;color:#111;background:#fff}
+h1{font-size:1.8rem;margin-bottom:.2rem}h2{font-size:1.15rem;margin-top:2rem}
+a{color:#0a58ca}code{background:#f3f3f3;padding:1px 4px;border-radius:3px}
+pre{background:#f3f3f3;padding:12px 14px;border-radius:6px;overflow:auto;font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+footer{margin-top:3rem;font-size:.85rem;color:#555}
+</style>
+</head>
+<body>
+<header>
+<p><a href="/">Zap Capital docs</a> · <a href="/data/">Data</a></p>
+<h1>USDC Hurdle</h1>
+<p>A paid, machine-readable daily file that answers one question for an agent: does an Aero pool on Base earn more, on the allocator side, than parking USDC in a Base lending market?</p>
+<p>Market-wide data only. It contains no information about Zap Capital's own positions, fees or returns.</p>
+</header>
+<main>
+<h2>Endpoint and prices</h2>
+<table>
+<thead><tr><th>Route</th><th>Price</th><th>What you get</th></tr></thead>
+<tbody>
+<tr><td><a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle"><code>GET /v1/usdc-hurdle</code></a></td><td>$0.02 USDC on Base</td><td>All pools</td></tr>
+<tr><td><code>GET /v1/usdc-hurdle?pool=0x…</code></td><td>$0.01 USDC on Base</td><td>One pool</td></tr>
+<tr><td><a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle/sample"><code>GET /v1/usdc-hurdle/sample</code></a></td><td>Free</td><td>First 3 pools</td></tr>
+<tr><td><a href="https://zap-usdc-hurdle.fly.dev/health"><code>GET /health</code></a></td><td>Free</td><td>Status, network, snapshot date</td></tr>
+<tr><td><a href="https://zap-usdc-hurdle.fly.dev/schema.json"><code>GET /schema.json</code></a></td><td>Free</td><td>JSON Schema</td></tr>
+</tbody>
+</table>
+<p>Payment is <a href="https://docs.cdp.coinbase.com/x402">x402</a>. An unpaid call returns HTTP 402. Settlement is USDC on Base (<code>eip155:8453</code>) to <code>0x03135fFeADDF3E284Cc96F2d5E3AE8CaEcBb8d48</code>. No API key and no account. Updated daily around 06:45 UTC. Listed in the <a href="https://docs.cdp.coinbase.com/x402/bazaar">CDP x402 Bazaar</a> as “Zap USDC Hurdle”.</p>
+<p>Built from the <a href="/data/aero/">free Aero daily snapshot</a> plus on-chain Base USDC supply rates (Aave v3, Morpho vaults, Moonwell), read at the same block. Token rewards are excluded. A venue with less than $1M withdrawable USDC is listed but left out of the hurdle.</p>
+
+<h2>How to pay</h2>
+<h3>In a browser</h3>
+<p>Open the paid URL in a desktop browser with a wallet extension, switch the wallet to Base, and approve when the “Payment Required” page appears. Use a plain (externally owned) wallet on Base with a little USDC in it. You do not need ETH for gas. Some smart-account wallets are not accepted by Coinbase's payment checker; a standard MetaMask account on Base is a known-good path.</p>
+<ul>
+<li>All pools ($0.02): <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle">/v1/usdc-hurdle</a></li>
+<li>One-pool example ($0.01): <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle?pool=0xe6A7317DF4A9a7540663B99A07d1e019CAa8Afa4">/v1/usdc-hurdle?pool=0xe6A7317DF4A9a7540663B99A07d1e019CAa8Afa4</a></li>
+</ul>
+<h3>From an agent</h3>
+<p>Any x402-compatible client works. Official buyer steps: <a href="https://docs.cdp.coinbase.com/x402/quickstart-for-buyers">Coinbase x402 buyer quickstart</a>. Short Python example, paying from a CDP-managed wallet (no private key in the script):</p>
+<pre><code>import asyncio
+from cdp import CdpClient
+from cdp.evm_local_account import EvmLocalAccount
+from x402 import x402Client
+from x402.http.clients import x402HttpxClient
+from x402.mechanisms.evm import EthAccountSigner
+from x402.mechanisms.evm.exact import ExactEvmScheme
+
+URL = "https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle"
+
+async def main() -&gt; None:
+    async with CdpClient() as cdp:
+        account = await cdp.evm.get_or_create_account(name="x402-client-wallet-1")
+        signer = EthAccountSigner(EvmLocalAccount(account))
+        payment_client = x402Client()
+        payment_client.register("eip155:8453", ExactEvmScheme(signer))
+        async with x402HttpxClient(payment_client) as http:
+            response = await http.get(URL)
+            await response.aread()
+            print(response.status_code, response.text[:2000])
+
+asyncio.run(main())
+</code></pre>
+<p>Install with <code>pip install "cdp-sdk" "x402[evm,httpx]"</code>. The wallet needs USDC on Base. Set CDP credentials as in the official quickstart. HTTP 200 means the payment settled and the data came back.</p>
+
+<h2>Field summary</h2>
+<p>Main metric on each pool: <code>allocator_yield_pct</code> (24h market-wide allocator fee yield, annualised) and its 7-day trailing figure, plus spreads versus the best and median Base USDC supply rate, 3-day below-hurdle flags, and a secondary gross swap-fee yield on TVL. Full contract: <a href="schema-0.2.json">schema-0.2.json</a>. Try the free sample first: <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle/sample">/v1/usdc-hurdle/sample</a>.</p>
+<p>The allocator yield is a yield on the AERO value of allocation power, so earning it requires staked AERO, not USDC. It is trailing, not a forecast, and it excludes incentives.</p>
+</main>
+<footer>
+<p>Paid data from Zap Capital (zap.capital). Informational only, not financial advice; may be incomplete, delayed or wrong. Yields and fees are not guaranteed. Aero, Aave, Morpho and Moonwell are third-party protocols not affiliated with Zap Capital. Contact: <a href="mailto:info@zap.capital">info@zap.capital</a></p>
+</footer>
+</body>
+</html>

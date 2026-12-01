@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.zap.capital/paid/usdc-hurdle/schema-0.2.json",
+  "title": "Zap Capital USDC Hurdle (Aero pool fee yield vs Base USDC supply rates)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset",
+    "publisher",
+    "license",
+    "generated_at_utc",
+    "snapshot",
+    "lending",
+    "summary",
+    "method",
+    "field_sources",
+    "pools"
+  ],
+  "$defs": {
+    "num": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "addr": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "venue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "venue",
+        "name",
+        "address",
+        "supply_apy_pct",
+        "withdrawable_usdc",
+        "in_hurdle",
+        "note"
+      ],
+      "properties": {
+        "venue": {
+          "enum": [
+            "aave_v3",
+            "morpho",
+            "moonwell"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "address": {
+          "$ref": "#/$defs/addr"
+        },
+        "supply_apy_pct": {
+          "type": "number",
+          "minimum": -5,
+          "maximum": 1000
+        },
+        "withdrawable_usdc": {
+          "$ref": "#/$defs/num"
+        },
+        "in_hurdle": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "pool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rank_by_spread",
+        "pool_name",
+        "pair",
+        "pool_type",
+        "fee_tier",
+        "pool_address",
+        "allocation_power",
+        "allocator_fees_24h_usd",
+        "usd_per_1k_ap_per_day",
+        "allocator_yield_pct",
+        "allocator_yield_7d_pct",
+        "allocator_days_in_7d",
+        "spread_vs_best_pp",
+        "spread_vs_median_pp",
+        "below_best_streak_days",
+        "below_median_streak_days",
+        "flag_below_best_3d",
+        "flag_below_median_3d",
+        "tvl_usd",
+        "volume_24h_usd",
+        "gross_swap_fees_24h_usd_est",
+        "fee_yield_pct_est",
+        "fee_yield_7d_pct_est",
+        "days_in_7d",
+        "gross_spread_vs_best_pp",
+        "notes"
+      ],
+      "properties": {
+        "rank_by_spread": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pool_name": {
+          "type": "string"
+        },
+        "pair": {
+          "type": "string"
+        },
+        "pool_type": {
+          "enum": [
+            "cl",
+            "volatile",
+            "stable"
+          ]
+        },
+        "fee_tier": {
+          "type": "string"
+        },
+        "pool_address": {
+          "$ref": "#/$defs/addr"
+        },
+        "allocation_power": {
+          "$ref": "#/$defs/num"
+        },
+        "allocator_fees_24h_usd": {
+          "$ref": "#/$defs/num"
+        },
+        "usd_per_1k_ap_per_day": {
+          "$ref": "#/$defs/num"
+        },
+        "allocator_yield_pct": {
+          "$ref": "#/$defs/num"
+        },
+        "allocator_yield_7d_pct": {
+          "$ref": "#/$defs/num"
+        },
+        "allocator_days_in_7d": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "spread_vs_best_pp": {
+          "$ref": "#/$defs/num"
+        },
+        "spread_vs_median_pp": {
+          "$ref": "#/$defs/num"
+        },
+        "below_best_streak_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "below_median_streak_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "flag_below_best_3d": {
+          "type": "boolean"
+        },
+        "flag_below_median_3d": {
+          "type": "boolean"
+        },
+        "tvl_usd": {
+          "$ref": "#/$defs/num"
+        },
+        "volume_24h_usd": {
+          "$ref": "#/$defs/num"
+        },
+        "gross_swap_fees_24h_usd_est": {
+          "$ref": "#/$defs/num"
+        },
+        "fee_yield_pct_est": {
+          "$ref": "#/$defs/num"
+        },
+        "fee_yield_7d_pct_est": {
+          "$ref": "#/$defs/num"
+        },
+        "days_in_7d": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "gross_spread_vs_best_pp": {
+          "$ref": "#/$defs/num"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "0.2.0"
+    },
+    "dataset": {
+      "const": "zap-capital/usdc-hurdle"
+    },
+    "publisher": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string"
+    },
+    "generated_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date_utc",
+        "timestamp_utc",
+        "chain_id",
+        "block_number",
+        "pool_source",
+        "history_days",
+        "history_from_utc",
+        "aero_price_usd",
+        "allocator_history_days"
+      ],
+      "properties": {
+        "date_utc": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "timestamp_utc": {
+          "type": "string"
+        },
+        "chain_id": {
+          "const": 8453
+        },
+        "block_number": {
+          "type": "integer"
+        },
+        "pool_source": {
+          "type": "string"
+        },
+        "history_days": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "history_from_utc": {
+          "type": "string"
+        },
+        "aero_price_usd": {
+          "$ref": "#/$defs/num"
+        },
+        "allocator_history_days": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "lending": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "venues",
+        "best_supply_apy_pct",
+        "best_venue",
+        "median_supply_apy_pct",
+        "venues_in_hurdle",
+        "min_withdrawable_usdc_for_hurdle"
+      ],
+      "properties": {
+        "venues": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/venue"
+          }
+        },
+        "best_supply_apy_pct": {
+          "type": "number"
+        },
+        "best_venue": {
+          "type": "string"
+        },
+        "median_supply_apy_pct": {
+          "type": "number"
+        },
+        "venues_in_hurdle": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "min_withdrawable_usdc_for_hurdle": {
+          "type": "number"
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pools",
+        "pools_with_allocator_yield",
+        "pools_above_best",
+        "pools_below_best",
+        "pools_above_median",
+        "pools_flag_below_best_3d",
+        "pools_flag_below_median_3d"
+      ],
+      "properties": {
+        "pools": {
+          "type": "integer"
+        },
+        "pools_with_allocator_yield": {
+          "type": "integer"
+        },
+        "pools_above_best": {
+          "type": "integer"
+        },
+        "pools_below_best": {
+          "type": "integer"
+        },
+        "pools_above_median": {
+          "type": "integer"
+        },
+        "pools_flag_below_best_3d": {
+          "type": "integer"
+        },
+        "pools_flag_below_median_3d": {
+          "type": "integer"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "method": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "field_sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "pools": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/pool"
+      }
+    }
+  }
+}
