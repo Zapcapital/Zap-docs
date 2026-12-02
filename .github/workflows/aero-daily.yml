@@ -1,11 +1,19 @@
 # Daily refresh of the free Aero snapshot served at https://docs.zap.capital/data/aero/
 # Builds with scripts/aero/build.py (public files only), validates against data/aero/schema-0.2.json,
 # runs a leak check, then commits data/aero/ as github-actions[bot]. GitHub Pages redeploys on push.
+# Schedule is several off-the-hour UTC slots. GitHub often drops a single cron tick; a later slot
+# still publishes. If today's dated file is already on main the job exits without committing.
 name: Aero daily data
 
 on:
   schedule:
-    - cron: "0 1 * * *"   # 06:30 UTC daily (GitHub may start scheduled runs a few minutes late)
+    - cron: "17 5 * * *"   # 05:17 UTC
+    - cron: "43 6 * * *"   # 06:43 UTC
+    - cron: "19 9 * * *"   # 09:19 UTC
+    - cron: "37 13 * * *"  # 13:37 UTC; this slot also alerts if latest.json is not today
+  push:
+    paths:
+      - .github/workflows/aero-daily.yml
   workflow_dispatch:
     inputs:
       dry_run:
@@ -30,18 +38,33 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Skip when today's snapshot is already on main
+        id: published
+        run: |
+          day=$(date -u +%F)
+          if [ -f "data/aero/${day}.json" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "data/aero/${day}.json is already on main; nothing to commit."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Python
+        if: success() && steps.published.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install dependencies
+        if: success() && steps.published.outputs.skip != 'true'
         run: pip install --disable-pip-version-check requests eth-abi eth-utils "eth-hash[pycryptodome]" jsonschema
 
       - name: Build snapshot (public files only)
+        if: success() && steps.published.outputs.skip != 'true'
         env:
           BASE_RPC_URL: ${{ secrets.BASE_RPC_URL }}
           BASE_LOGS_RPC_URL: ${{ secrets.BASE_LOGS_RPC_URL }}
+          # Schedule and push are real runs. Only a manual workflow_dispatch honours dry_run.
           DRY_FLAG: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
         run: |
           for attempt in 1 2 3; do
@@ -55,6 +78,7 @@ jobs:
           exit 1
 
       - name: Validate against schema
+        if: success() && steps.published.outputs.skip != 'true'
         run: |
           python - <<'EOF'
           import json, sys
@@ -77,6 +101,7 @@ jobs:
           EOF
 
       - name: Leak check (fail on forbidden strings or internal fields)
+        if: success() && steps.published.outputs.skip != 'true'
         run: |
           set -e
           fail=0
@@ -96,7 +121,7 @@ jobs:
           exit $fail
 
       - name: Commit and push
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        if: success() && steps.published.outputs.skip != 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
         run: |
           set -e
           git config user.name "github-actions[bot]"
@@ -118,7 +143,7 @@ jobs:
           exit 1
 
       - name: Request Pages build (fallback if the push did not trigger one)
-        if: ${{ success() && !(github.event_name == 'workflow_dispatch' && inputs.dry_run) }}
+        if: success() && steps.published.outputs.skip != 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -132,3 +157,44 @@ jobs:
           gh issue create --repo "$GITHUB_REPOSITORY" \
             --title "Aero daily data refresh failed ($(date -u +%F))" \
             --body "The scheduled run failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}. Yesterday's files remain live. Re-run from the Actions tab (Run workflow, untick dry_run) once fixed." || true
+
+  # Last slot only. Earlier slots may still be waiting on a dropped tick; this one
+  # reports when main still does not have today's snapshot after the refresh job.
+  stale:
+    needs: refresh
+    if: always() && github.event.schedule == '37 13 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fail and open or update an issue when latest.json is not today
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          day=$(date -u +%F)
+          have=""
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            have=$(git show origin/main:data/aero/latest.json | python3 -c 'import json,sys; print(json.load(sys.stdin)["snapshot"]["date_utc"])')
+            echo "attempt $i: latest.json date_utc=$have today=$day"
+            if [ "$have" = "$day" ]; then
+              echo "latest.json is today's snapshot"
+              exit 0
+            fi
+            if [ "$i" -lt 5 ]; then sleep 15; fi
+          done
+          echo "::error::latest.json on main is ${have}, not ${day}"
+          title="Aero daily data is stale"
+          body="After the 13:37 UTC slot, latest.json on main is ${have}, not ${day} (UTC). Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}."
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number,title --jq '.[] | select(.title=="Aero daily data is stale") | .number' | head -n1)
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi
+          exit 1
