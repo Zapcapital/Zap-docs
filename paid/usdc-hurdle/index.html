@@ -22,6 +22,7 @@ footer{margin-top:3rem;font-size:.85rem;color:#555}
 <h1>USDC Hurdle</h1>
 <p>A paid, machine-readable daily file that answers one question for an agent: does an Aero pool on Base earn more, on the allocator side, than parking USDC in a Base lending market?</p>
 <p>Market-wide data only. It contains no information about Zap Capital's own positions, fees or returns.</p>
+<p>A separate Decision route answers two questions (liquidity, and allocator yield) at $0.03 per call, with 3 free signed calls per wallet. See the <a href="/paid/decision/">Decision route docs</a>.</p>
 </header>
 <main>
 <h2>Endpoint and prices</h2>
@@ -38,6 +39,8 @@ footer{margin-top:3rem;font-size:.85rem;color:#555}
 <p>Payment is <a href="https://docs.cdp.coinbase.com/x402">x402</a>. An unpaid call returns HTTP 402. Settlement is USDC on Base (<code>eip155:8453</code>) to <code>0x03135fFeADDF3E284Cc96F2d5E3AE8CaEcBb8d48</code>. No API key and no account. Updated daily around 06:45 UTC. Listed in the <a href="https://docs.cdp.coinbase.com/x402/bazaar">CDP x402 Bazaar</a> as “Zap USDC Hurdle”.</p>
 <p>Built from the <a href="/data/aero/">free Aero daily snapshot</a> plus on-chain Base USDC supply rates (Aave v3, Morpho vaults, Moonwell), read at the same block. Token rewards are excluded. A venue with less than $1M withdrawable USDC is listed but left out of the hurdle.</p>
 
+<h2>Decision route</h2>
+<p>For a ranked answer to one question (liquidity: LP versus USDC lending, or allocation: allocator yield), with confidence, trends and a median 1.30× alert: <a href="/paid/decision/">Decision route</a> (<code>GET /v1/usdc-hurdle/decision</code>, $0.03, 3 free signed calls per wallet). Free sample: <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle/decision/sample">/v1/usdc-hurdle/decision/sample</a>.</p>
 <h2>How to pay</h2>
 <h3>In a browser</h3>
 <p>Open the paid URL in a desktop browser with a wallet extension, switch the wallet to Base, and approve when the “Payment Required” page appears. Use a plain (externally owned) wallet on Base with a little USDC in it. You do not need ETH for gas. Some smart-account wallets are not accepted by Coinbase's payment checker; a standard MetaMask account on Base is a known-good path.</p>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zap Capital: USDC Hurdle Decision route (paid x402 data)</title>
+<meta name="description" content="Paid decision answers for Aero pools on Base: liquidity (LP versus USDC lending) or allocator yield. $0.03 per call, USDC on Base via x402, with 3 free signed calls per wallet. Data only, not financial advice.">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;line-height:1.6;color:#111;background:#fff}
+h1{font-size:1.8rem;margin-bottom:.2rem}h2{font-size:1.15rem;margin-top:2rem}
+a{color:#0a58ca}code{background:#f3f3f3;padding:1px 4px;border-radius:3px}
+pre{background:#f3f3f3;padding:12px 14px;border-radius:6px;overflow:auto;font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+footer{margin-top:3rem;font-size:.85rem;color:#555}
+</style>
+</head>
+<body>
+<header>
+<p><a href="/">Zap Capital docs</a> · <a href="/data/">Data</a> · <a href="/paid/usdc-hurdle/">USDC Hurdle</a></p>
+<h1>USDC Hurdle: Decision route</h1>
+<p>A paid, machine-readable daily answer to one question per call, never merged into a single score. Choose a role: liquidity (LP versus USDC lending) or allocator yield.</p>
+<p>Market-wide data only. It contains no information about Zap Capital's own positions, fees or returns. Data only, not financial advice.</p>
+</header>
+<main>
+<h2>Route</h2>
+<p><code>GET https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle/decision?role=lp_usdc|allocator_aero</code></p>
+<p>Optional query: <code>top=1..50</code> to return only the top N ranked pools. A missing or invalid <code>role</code>, or an out-of-range <code>top</code>, returns HTTP 400 and is never charged.</p>
+
+<h2>The two roles</h2>
+<table>
+<thead><tr><th>role</th><th>Question</th><th>Headline field</th></tr></thead>
+<tbody>
+<tr><td><code>lp_usdc</code></td><td>Liquidity: LP versus USDC lending, on an estimated gross swap-fee yield on TVL, compared with the best Base USDC supply rate.</td><td><code>fee_yield_pct_est</code></td></tr>
+<tr><td><code>allocator_aero</code></td><td>Allocation: allocator yield. Allocator fees relative to Allocation Power, valued in AERO, annualised.</td><td><code>allocator_yield_pct</code></td></tr>
+</tbody>
+</table>
+
+<h2>Price and free calls</h2>
+<ul>
+<li><strong>$0.03 per call</strong>, USDC on Base, via x402. An unsigned call returns HTTP 402.</li>
+<li>The first <strong>3 calls per wallet are free</strong>, for the lifetime of that wallet (no daily reset). Sign the Sign-In-With-X challenge that comes back with the 402 (a signature only, no payment and no sign-up) and send it in the <code>SIGN-IN-WITH-X</code> header. Use a normal (externally owned) wallet. Smart-contract wallets aren't supported yet.</li>
+<li>Free calls are counted per wallet across both roles, and only when the response is HTTP 200. Remaining calls are in <code>X-Free-Calls-Remaining</code>. After 3, the route asks for payment as normal.</li>
+</ul>
+<p>The existing USDC Hurdle routes ($0.02 for all pools, $0.01 with <code>?pool=</code>) are unchanged. See <a href="/paid/usdc-hurdle/">USDC Hurdle docs</a>.</p>
+<p>Updated daily around 06:45 UTC. <code>snapshot.date_utc</code> and <code>block_number</code> say which snapshot you have.</p>
+
+<h2>Free sample</h2>
+<p>No wallet and no payment: <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle/decision/sample">https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle/decision/sample</a> (add <code>?role=lp_usdc</code> or <code>?role=allocator_aero</code>). Returns the first 3 ranked pools in the same shape as the paid answer. Schema: <a href="https://zap-usdc-hurdle.fly.dev/schema-decision.json">/schema-decision.json</a>.</p>
+
+<h2>Alert and filters</h2>
+<p>A pool is ranked, counted in the median reference, and eligible for an alert only if it passes the published filters: TVL of at least $100,000, 24h volume of at least $10,000, and a positive headline value. Others appear under <code>excluded</code> with a reason.</p>
+<p>An alert fires when a pool <em>newly</em> reaches at least 1.30× the <strong>median</strong> of the qualifying pools: it is at or above 1.30× that day's median today, and was below 1.30× the previous day's median on the previous calendar day. A pool already above the line is not repeated. This is a data event, not a signal to act.</p>
+
+<h2>Privacy</h2>
+<p>Privacy: the free-call counter stores your wallet address, call count and time only to enforce the free-trial limit. It is not shared.</p>
+<p>The same line is returned in <code>billing.privacy</code> on every decision response.</p>
+</main>
+<footer>
+<p>Paid data from Zap Capital (zap.capital). Data only, not financial advice; may be incomplete, delayed or wrong. Figures are trailing observations and estimates at a stated snapshot, not a forecast or a guaranteed return. Aero, Aave, Morpho and Moonwell are third-party protocols not affiliated with Zap Capital. Contact: <a href="mailto:info@zap.capital">info@zap.capital</a></p>
+</footer>
+</body>
+</html>
