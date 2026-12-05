@@ -22,7 +22,7 @@ footer{margin-top:3rem;font-size:.85rem;color:#555}
 <h1>USDC Hurdle</h1>
 <p>A paid, machine-readable daily file that answers one question for an agent: does an Aero pool on Base earn more, on the allocator side, than parking USDC in a Base lending market?</p>
 <p>Market-wide data only. It contains no information about Zap Capital's own positions, fees or returns.</p>
-<p>A separate Decision route answers two questions (liquidity, and allocator yield) at $0.03 per call, with 3 free signed calls per wallet. See the <a href="/paid/decision/">Decision route docs</a>.</p>
+<p>A separate Decision route answers two questions (liquidity, and allocator yield) at $0.03 per call, with 3 free signed calls per wallet. See the <a href="/paid/decision/">Decision route docs</a>. USDC Park Check ($0.01) sizes a stated USDC amount against lending and pool fee yield; it shares those 3 free calls. See the <a href="/paid/park/">Park Check docs</a>.</p>
 </header>
 <main>
 <h2>Endpoint and prices</h2>
@@ -41,6 +41,7 @@ footer{margin-top:3rem;font-size:.85rem;color:#555}
 
 <h2>Decision route</h2>
 <p>For a ranked answer to one question (liquidity: LP versus USDC lending, or allocation: allocator yield), with confidence, trends and a median 1.30× alert: <a href="/paid/decision/">Decision route</a> (<code>GET /v1/usdc-hurdle/decision</code>, $0.03, 3 free signed calls per wallet). Free sample: <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle/decision/sample">/v1/usdc-hurdle/decision/sample</a>.</p>
+<p>For a stated USDC size, compared with Base lending (including whether the venue can return that amount) and estimated Aero pool fee yield after the deposit: <a href="/paid/park/">USDC Park Check</a> (<code>GET /v1/usdc-park?amount_usdc=&amp;pool=&amp;top=</code>, $0.01, sharing the 3 free signed calls). Free sample: <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-park/sample?amount_usdc=25000&amp;top=3">/v1/usdc-park/sample?amount_usdc=25000&amp;top=3</a>.</p>
 <h2>How to pay</h2>
 <h3>In a browser</h3>
 <p>Open the paid URL in a desktop browser with a wallet extension, switch the wallet to Base, and approve when the “Payment Required” page appears. Use a plain (externally owned) wallet on Base with a little USDC in it. You do not need ETH for gas. Some smart-account wallets are not accepted by Coinbase's payment checker; a standard MetaMask account on Base is a known-good path.</p>

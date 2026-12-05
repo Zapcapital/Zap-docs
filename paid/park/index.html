@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zap Capital: USDC Park Check (paid x402 data)</title>
+<meta name="description" content="Paid daily check for a stated USDC size on Base: lending rates and withdrawable liquidity versus estimated Aero pool fee yield after that deposit. $0.01 per call, USDC on Base via x402, sharing 3 free signed calls per wallet with the Decision route. Data only, not financial advice.">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;line-height:1.6;color:#111;background:#fff}
+h1{font-size:1.8rem;margin-bottom:.2rem}h2{font-size:1.15rem;margin-top:2rem}
+a{color:#0a58ca}code{background:#f3f3f3;padding:1px 4px;border-radius:3px}
+pre{background:#f3f3f3;padding:12px 14px;border-radius:6px;overflow:auto;font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+footer{margin-top:3rem;font-size:.85rem;color:#555}
+</style>
+</head>
+<body>
+<header>
+<p><a href="/">Zap Capital docs</a> · <a href="/data/">Data</a> · <a href="/paid/usdc-hurdle/">USDC Hurdle</a> · <a href="/paid/decision/">Decision</a></p>
+<h1>USDC Park Check</h1>
+<p>A paid, machine-readable daily check for a stated USDC size on Base. After counting that size, does lending or an Aero pool pay more, and can the lending venue actually return the funds?</p>
+<p>Market-wide data only. It contains no information about Zap Capital's own positions, fees or returns. Data only, not financial advice.</p>
+</header>
+<main>
+<h2>Route</h2>
+<p><code>GET https://zap-usdc-hurdle.fly.dev/v1/usdc-park?amount_usdc=&amp;pool=&amp;top=</code></p>
+<ul>
+<li>Optional <code>amount_usdc</code> (default 10000, min 100, max 5000000)</li>
+<li>Optional <code>pool=0x…</code> to size one pool</li>
+<li>Optional <code>top=1..5</code> (default 3)</li>
+</ul>
+<p>A bad <code>amount_usdc</code> or <code>top</code> returns HTTP 400 and is never charged. An unknown pool returns HTTP 404 and is never charged.</p>
+
+<h2>Price and free calls</h2>
+<ul>
+<li><strong>$0.01 per call</strong>, USDC on Base, via x402 v2. An unsigned call returns HTTP 402.</li>
+<li>The first <strong>3 calls per wallet are free</strong>, for the lifetime of that wallet (no daily reset). These are the same 3 free Sign-In-With-X calls as the <a href="/paid/decision/">Decision route</a> (shared counter). Sign the challenge in the 402 JSON body at <code>extensions["sign-in-with-x"]</code> (a signature only, no payment and no sign-up) and send it in the <code>SIGN-IN-WITH-X</code> header. The <code>Payment-Required</code> header is the paid $0.01 quote only. Remaining calls are in <code>X-Free-Calls-Remaining</code>. After 3, the route asks for payment as normal. Use a normal (externally owned) wallet. Smart-contract wallets aren't supported yet.</li>
+</ul>
+<p>Updated daily around 06:45 UTC. <code>as_of.date_utc</code> and <code>block_number</code> say which snapshot you have.</p>
+
+<h2>Free sample</h2>
+<p>No wallet and no payment: <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-park/sample?amount_usdc=25000&amp;top=3">https://zap-usdc-hurdle.fly.dev/v1/usdc-park/sample?amount_usdc=25000&amp;top=3</a>. Schema: <a href="https://zap-usdc-hurdle.fly.dev/schema-park.json">/schema-park.json</a>.</p>
+
+<h2>What is in the answer</h2>
+<p><code>lending</code> (rate, withdrawable USDC, <code>amount_fits</code>), <code>hurdle</code> (best and median Base USDC supply rates), <code>pools</code> (current and after-deposit gross fee yield, spread versus the best lending rate, <code>status</code>, <code>size_flag</code>, 24h trend), <code>excluded</code> (when no <code>pool</code> is given), <code>confidence</code> (medium), <code>not_included</code>, <code>method</code>, and a disclaimer.</p>
+<p><code>status</code> is <code>above_hurdle</code> or <code>below_hurdle</code>: a label on data, not an instruction to move funds.</p>
+<p><code>gross_fee_yield_after_deposit_pct_est</code> is <code>gross_swap_fees_24h_usd_est / (tvl_usd + amount_usdc)</code>, annualised. It assumes unchanged 24h fees and pro-rata sharing of TVL, so it is a poor fit for a concentrated-liquidity range.</p>
+<p><code>amount_fits</code> is null for Morpho vaults (withdrawable liquidity is not read yet).</p>
+
+<h2>Privacy</h2>
+<p>Privacy: the free-call counter stores your wallet address, call count and time only to enforce the free-trial limit. It is not shared. The same counter is used by the Decision route.</p>
+<p>The same line is returned in <code>billing.privacy</code> on every Park Check response.</p>
+</main>
+<footer>
+<p>Paid data from Zap Capital (zap.capital). Data only, not financial advice; may be incomplete, delayed or wrong. Figures are trailing observations and estimates at a stated snapshot, not a forecast or a guaranteed return. Aero, Aave, Morpho and Moonwell are third-party protocols not affiliated with Zap Capital. Contact: <a href="mailto:info@zap.capital">info@zap.capital</a></p>
+</footer>
+</body>
+</html>
