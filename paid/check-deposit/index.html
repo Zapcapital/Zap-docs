@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zap Capital: Checked Deposit (paid x402 check)</title>
+<meta name="description" content="Paid check for one Aero pool on Base and a USDC amount: market-wide checks, a go / caution / no_go label with reasons, an unsigned approve plus Metarouter execute plan, and a fork simulation of that plan. $0.05 per call, USDC on Base via x402, sharing 3 free signed calls per wallet with Decision and Park Check. Data only, not financial advice.">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;line-height:1.6;color:#111;background:#fff}
+h1{font-size:1.8rem;margin-bottom:.2rem}h2{font-size:1.15rem;margin-top:2rem}
+a{color:#0a58ca}code{background:#f3f3f3;padding:1px 4px;border-radius:3px}
+pre{background:#f3f3f3;padding:12px 14px;border-radius:6px;overflow:auto;font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}
+footer{margin-top:3rem;font-size:.85rem;color:#555}
+</style>
+</head>
+<body>
+<header>
+<p><a href="/">Zap Capital docs</a> · <a href="/data/">Data</a> · <a href="/paid/usdc-hurdle/">USDC Hurdle</a> · <a href="/paid/decision/">Decision</a> · <a href="/paid/park/">Park Check</a></p>
+<h1>Checked Deposit</h1>
+<p>A paid, machine-readable check for one Aero pool on Base and a USDC amount. It returns market-wide checks, a <code>go</code>, <code>caution</code> or <code>no_go</code> label with reasons, an unsigned two-step plan (USDC approve, then one Metarouter execute batch) and a fork simulation of that plan.</p>
+<p>Market-wide data only. It contains no information about Zap Capital's own positions, fees or returns. Data and simulation only, not financial advice. Zap Capital never signs or sends.</p>
+</header>
+<main>
+<h2>Route</h2>
+<p><code>GET https://zap-usdc-hurdle.fly.dev/v1/aero/check-deposit?pool=0x…&amp;amount_usdc=1000</code> (or <code>POST</code> the same fields as a JSON body)</p>
+<ul>
+<li><code>pool</code> and <code>amount_usdc</code> (min 100, max 5000000) go together. Omit both to check the default AERO/USDC pool <code>0xF634058dC94e6BF8e828E27621320C423bC8B18E</code> with 1000 USDC; the answer then has <code>defaults_applied: true</code>. Sending only one of them is HTTP 400.</li>
+<li>Optional <code>wallet</code> (the 0x address that will sign), <code>slippage_bps</code> (1 to 500, default 50), <code>stake</code> (<code>true</code> or <code>false</code>) and <code>range_pct</code> (0.5 to 90, concentrated-liquidity pools only, default 10).</li>
+<li>A concentrated-liquidity pool needs <code>wallet</code>, or <code>stake=true</code> with an activated gauge.</li>
+</ul>
+
+<h2>Price and free calls</h2>
+<ul>
+<li><strong>$0.05 per call</strong>, USDC on Base, via x402 v2. An unpaid call returns HTTP 402.</li>
+<li>Charged only when an answer is returned (HTTP 200). Invalid input is HTTP 400 and is never charged. A chain, RPC or simulation failure is HTTP 502, a check that runs too long is HTTP 504, and a busy server is HTTP 503; none of these is charged, and a free call used on a 5xx answer is given back. A failure to run the chain reads or the simulation is an error, never a <code>no_go</code>; a plan that reverts in the simulation is a <code>no_go</code>.</li>
+<li>The first <strong>3 calls per wallet are free</strong>, for the lifetime of that wallet (no daily reset). These are the same 3 free Sign-In-With-X calls as the <a href="/paid/decision/">Decision route</a> and <a href="/paid/park/">Park Check</a> (shared counter). Sign the challenge in the 402 JSON body at <code>extensions["sign-in-with-x"]</code> (a signature only, no payment and no sign-up) and send it in the <code>SIGN-IN-WITH-X</code> header. Remaining calls are in <code>X-Free-Calls-Remaining</code>. After 3, the route asks for payment as normal. Use a normal (externally owned) wallet. Smart-contract wallets aren't supported yet.</li>
+</ul>
+<p>Each answer is computed live and can take several seconds; it stops after 90 seconds with HTTP 504. <code>as_of.block_number</code> and <code>as_of.hurdle_snapshot_date_utc</code> say which block and daily snapshot you have.</p>
+
+<h2>Schema</h2>
+<p>No free sample: each answer is computed live. Schema: <a href="https://zap-usdc-hurdle.fly.dev/schema-check-deposit.json">/schema-check-deposit.json</a>.</p>
+
+<h2>What is in the answer</h2>
+<ul>
+<li><code>checks</code>: hurdle (the pool's yield against the best and median in-hurdle Base USDC supply rate), dilution (<code>amount_pct_of_tvl</code>, <code>gross_fee_yield_after_deposit_pct_est</code>), quote (swap legs and the deposit quote, with <code>slippage_bps</code>) and pool health.</li>
+<li><code>verdict</code>: <code>go</code>, <code>caution</code> or <code>no_go</code>, with <code>reasons</code>. A label on market-wide data and a simulation, not an instruction.</li>
+<li><code>plan</code>: unsigned, two steps on Base (chain id 8453): a USDC <code>approve</code> for the exact amount, then one Metarouter <code>execute</code> batch (swap legs, then add liquidity or mint a position, and optionally stake). Read every field before signing anything.</li>
+<li><code>simulation</code>: the plan run on a fork of Base at the quoted block. <code>all_ok</code> says whether both steps succeeded.</li>
+<li>Also <code>pool</code>, <code>contracts</code>, <code>not_included</code>, <code>method</code>, <code>billing</code> and a disclaimer.</li>
+</ul>
+
+<h2>Privacy</h2>
+<p>Privacy: the free-call counter stores your wallet address, call count and time only to enforce the free-trial limit. It is not shared. The same counter is used by the Decision and Park Check routes.</p>
+</main>
+<footer>
+<p>Paid data from Zap Capital (zap.capital). Data and simulation only, not financial advice; may be incomplete, delayed or wrong. Figures are observations and estimates at a stated block, not a forecast or a guaranteed return. Aero, Aave, Morpho and Moonwell are third-party protocols not affiliated with Zap Capital. Contact: <a href="mailto:info@zap.capital">info@zap.capital</a></p>
+</footer>
+</body>
+</html>

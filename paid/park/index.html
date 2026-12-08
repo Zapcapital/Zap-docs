@@ -18,7 +18,7 @@ footer{margin-top:3rem;font-size:.85rem;color:#555}
 </head>
 <body>
 <header>
-<p><a href="/">Zap Capital docs</a> · <a href="/data/">Data</a> · <a href="/paid/usdc-hurdle/">USDC Hurdle</a> · <a href="/paid/decision/">Decision</a></p>
+<p><a href="/">Zap Capital docs</a> · <a href="/data/">Data</a> · <a href="/paid/usdc-hurdle/">USDC Hurdle</a> · <a href="/paid/decision/">Decision</a> · <a href="/paid/check-deposit/">Checked Deposit</a></p>
 <h1>USDC Park Check</h1>
 <p>A paid, machine-readable daily check for a stated USDC size on Base. After counting that size, does lending or an Aero pool pay more, and can the lending venue actually return the funds?</p>
 <p>Market-wide data only. It contains no information about Zap Capital's own positions, fees or returns. Data only, not financial advice.</p>
@@ -36,7 +36,7 @@ footer{margin-top:3rem;font-size:.85rem;color:#555}
 <h2>Price and free calls</h2>
 <ul>
 <li><strong>$0.01 per call</strong>, USDC on Base, via x402 v2. An unsigned call returns HTTP 402.</li>
-<li>The first <strong>3 calls per wallet are free</strong>, for the lifetime of that wallet (no daily reset). These are the same 3 free Sign-In-With-X calls as the <a href="/paid/decision/">Decision route</a> (shared counter). Sign the challenge in the 402 JSON body at <code>extensions["sign-in-with-x"]</code> (a signature only, no payment and no sign-up) and send it in the <code>SIGN-IN-WITH-X</code> header. The <code>Payment-Required</code> header is the paid $0.01 quote only. Remaining calls are in <code>X-Free-Calls-Remaining</code>. After 3, the route asks for payment as normal. Use a normal (externally owned) wallet. Smart-contract wallets aren't supported yet.</li>
+<li>The first <strong>3 calls per wallet are free</strong>, for the lifetime of that wallet (no daily reset). These are the same 3 free Sign-In-With-X calls as the <a href="/paid/decision/">Decision route</a> (shared counter, also used by Checked Deposit). Sign the challenge in the 402 JSON body at <code>extensions["sign-in-with-x"]</code> (a signature only, no payment and no sign-up) and send it in the <code>SIGN-IN-WITH-X</code> header. The <code>Payment-Required</code> header is the paid $0.01 quote only. Remaining calls are in <code>X-Free-Calls-Remaining</code>. After 3, the route asks for payment as normal. Use a normal (externally owned) wallet. Smart-contract wallets aren't supported yet.</li>
 </ul>
 <p>Updated daily around 06:45 UTC. <code>as_of.date_utc</code> and <code>block_number</code> say which snapshot you have.</p>
 

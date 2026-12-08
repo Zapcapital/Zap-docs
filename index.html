@@ -28,6 +28,7 @@ footer{margin-top:3rem;font-size:.85rem;color:#555}
 <li><a href="/paid/usdc-hurdle/">USDC Hurdle</a>: paid x402 data, USDC on Base.</li>
 <li><a href="/paid/decision/">USDC Hurdle Decision</a>: paid x402 decision answers, USDC on Base.</li>
 <li><a href="/paid/park/">USDC Park Check</a>: paid x402 check for a stated USDC size, USDC on Base.</li>
+<li><a href="/paid/check-deposit/">Checked Deposit</a>: paid x402 check and unsigned, simulated plan for a USDC deposit into one Aero pool, USDC on Base.</li>
 <li><a href="/openapi.json">OpenAPI 3.1 spec</a> for the static data endpoints.</li>
 <li><a href="/.well-known/agent-card.json">Agent Card</a> (A2A discovery metadata).</li>
 </ul>
@@ -38,8 +39,9 @@ footer{margin-top:3rem;font-size:.85rem;color:#555}
 <h2>Paid data</h2>
 <ul>
 <li><a href="/paid/usdc-hurdle/">USDC Hurdle</a>: market-wide Aero allocator fee yield vs Base USDC supply rates. $0.02 for all pools, $0.01 for one pool, paid in USDC on Base via x402. Free <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle/sample">3-pool sample</a>.</li>
-<li><a href="/paid/decision/">Decision route</a>: two separate questions (liquidity, and allocator yield). $0.03 per call, USDC on Base via x402, with 3 free signed calls per wallet (shared with Park Check). Free <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle/decision/sample">sample</a>.</li>
-<li><a href="/paid/park/">USDC Park Check</a>: a stated USDC size, compared with Base lending and Aero pool fee yield after that deposit. $0.01 per call, USDC on Base via x402, sharing the 3 free signed calls with Decision. Free <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-park/sample?amount_usdc=25000&amp;top=3">sample</a>.</li>
+<li><a href="/paid/decision/">Decision route</a>: two separate questions (liquidity, and allocator yield). $0.03 per call, USDC on Base via x402, with 3 free signed calls per wallet (shared with Park Check and Checked Deposit). Free <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle/decision/sample">sample</a>.</li>
+<li><a href="/paid/park/">USDC Park Check</a>: a stated USDC size, compared with Base lending and Aero pool fee yield after that deposit. $0.01 per call, USDC on Base via x402, sharing the 3 free signed calls with Decision and Checked Deposit. Free <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-park/sample?amount_usdc=25000&amp;top=3">sample</a>.</li>
+<li><a href="/paid/check-deposit/">Checked Deposit</a>: one Aero pool and a USDC amount; market-wide checks, a go / caution / no_go label, an unsigned plan and a fork simulation of that plan. $0.05 per call, USDC on Base via x402, sharing the 3 free signed calls with Decision and Park Check. <a href="https://zap-usdc-hurdle.fly.dev/schema-check-deposit.json">Schema</a>.</li>
 </ul>
 <h2>Company</h2>
 <ul>
