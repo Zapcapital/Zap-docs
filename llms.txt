@@ -1,8 +1,8 @@
 # Zap Capital
 
-> Zap Capital identifies and allocates into the venues where DeFi and AI agents meet, with a defined mandate.
+> Zap Capital researches DeFi and builds the data, tools and allocation AI agents need to put money to work onchain.
 
-Zap Capital is a boutique desk at the intersection of DeFi and AI agents. We believe the venues where those two meet will become the most important capital markets of the next decade. Agents will not pick a venue for its brand or its website. They will read the docs, compare cost, liquidity, speed and security, and route every trade to the best venue. We build for, and allocate to, the venues they choose.
+Zap Capital is pioneering the markets where DeFi and AI agents converge. Zap Data, our live product, gives agents free daily Aero data on Base plus paid pay-per-call answers in USDC via x402. We are also developing crypto yield products through Black Manta Capital Partners, where a tied-agent arrangement is in process, and building Zap's own branded trading agents.
 
 Operating principles: stables-first; clients keep their own keys; no leverage; yields are not guaranteed. DeFi and agent-driven systems involve significant risk of loss. Nothing on this site is financial advice.
 
@@ -18,9 +18,9 @@ Site: https://zap.capital
 
 ## What we do
 
-- [Products](https://zap.capital): Regulated and decentralised crypto products, including PPNs, Morpho vaults and Reserve DTFs, built to capture this growth.
+- [Products](https://zap.capital): Crypto yield products through Black Manta Capital Partners (tied-agent arrangement in process), plus decentralised products.
 - [Zap Tech](https://zap.capital): In-house lab for AI agents that research markets, test strategies and run simulations, then are used across Zap.
-- [Consultancy](https://zap.capital): Advisory for professional clients on yield mandates, fund structures and regulatory setup.
+- [Trading agents](https://zap.capital): Zap's own branded trading agents, in development.
 
 ## Risks
 
