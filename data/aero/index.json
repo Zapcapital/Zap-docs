@@ -16,16 +16,21 @@
     "index": "https://docs.zap.capital/data/aero/index.json"
   },
   "latest_snapshot": {
-    "date_utc": "2026-12-11",
-    "timestamp_utc": "2026-12-11T02:40:57Z",
-    "block_number": 68832410,
+    "date_utc": "2026-12-12",
+    "timestamp_utc": "2026-12-12T02:32:12Z",
+    "block_number": 69261786,
     "pools_in_file": 50,
     "gauge_count": 322,
-    "total_allocation_power": 815602355.48,
-    "json_url": "https://docs.zap.capital/data/aero/2026-12-11.json",
-    "csv_url": "https://docs.zap.capital/data/aero/2026-12-11.csv"
+    "total_allocation_power": 833457409.76,
+    "json_url": "https://docs.zap.capital/data/aero/2026-12-12.json",
+    "csv_url": "https://docs.zap.capital/data/aero/2026-12-12.csv"
   },
   "archives": [
+    {
+      "date_utc": "2026-12-12",
+      "json": "2026-12-12.json",
+      "csv": "2026-12-12.csv"
+    },
     {
       "date_utc": "2026-12-11",
       "json": "2026-12-11.json",
