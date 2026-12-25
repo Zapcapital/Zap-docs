@@ -19,12 +19,14 @@ footer{margin-top:3rem;font-size:.85rem;color:#555}
 <h1>Zap Capital</h1>
 <p><strong>Pioneering the markets where DeFi and AI agents converge.</strong></p>
 <p>Machine-readable docs and free daily onchain data, built to be fetched, parsed and cited by AI agents.</p>
+<p>Paid data for agents: DeFi USDC lending vs RWA / tokenized treasury yields on Base, Ethereum, Arbitrum and Solana, plus Aerodrome (Base) hurdle and deposit checks.</p>
 </header>
 <main>
 <h2>For agents</h2>
 <ul>
 <li><a href="/llms.txt">llms.txt</a>: start here. A plain-text map of Zap Capital and its data.</li>
 <li><a href="/data/">Data</a>: free datasets, updated daily.</li>
+<li><a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-rwa-hurdle/sample">USDC RWA Hurdle</a>: paid x402 data, DeFi USDC lending vs RWA / tokenized treasury vaults on Base, Ethereum, Arbitrum and Solana.</li>
 <li><a href="/paid/usdc-hurdle/">USDC Hurdle</a>: paid x402 data, USDC on Base.</li>
 <li><a href="/paid/decision/">USDC Hurdle Decision</a>: paid x402 decision answers, USDC on Base.</li>
 <li><a href="/paid/park/">USDC Park Check</a>: paid x402 check for a stated USDC size, USDC on Base.</li>
@@ -38,6 +40,7 @@ footer{margin-top:3rem;font-size:.85rem;color:#555}
 </ul>
 <h2>Paid data</h2>
 <ul>
+<li><a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-rwa-hurdle">USDC RWA Hurdle</a>: DeFi USDC lending vs RWA / tokenized treasury vaults and T-bill anchors across Base, Ethereum, Arbitrum and Solana, with spread history and regime flags. $0.01 for one chain, $0.02 for all chains, paid in USDC on Base via x402. Free <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-rwa-hurdle/sample">sample</a>, <a href="https://zap-usdc-hurdle.fly.dev/schema-rwa-hurdle.json">schema</a>.</li>
 <li><a href="/paid/usdc-hurdle/">USDC Hurdle</a>: market-wide Aero allocator fee yield vs Base USDC supply rates. $0.02 for all pools, $0.01 for one pool, paid in USDC on Base via x402. Free <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle/sample">3-pool sample</a>.</li>
 <li><a href="/paid/decision/">Decision route</a>: two separate questions (liquidity, and allocator yield). $0.03 per call, USDC on Base via x402, with 3 free signed calls per wallet (shared with Park Check and Checked Deposit). Free <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle/decision/sample">sample</a>.</li>
 <li><a href="/paid/park/">USDC Park Check</a>: a stated USDC size, compared with Base lending and Aero pool fee yield after that deposit. $0.01 per call, USDC on Base via x402, sharing the 3 free signed calls with Decision and Checked Deposit. Free <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-park/sample?amount_usdc=25000&amp;top=3">sample</a>.</li>
