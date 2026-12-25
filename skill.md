@@ -21,6 +21,8 @@ curl -s https://zap-usdc-hurdle.fly.dev/v1/regime.json
 
 Or subscribe to the RSS 2.0 feed: `https://zap-usdc-hurdle.fly.dev/v1/regime.xml`.
 
+Over MCP, the free `get_regime` tool returns the same regime summary with no payment.
+
 The JSON gives, per chain, today's `regime` and `flipped_today`, plus `chains_flipped_today`. It contains regime labels only, no yields or spreads. It is rebuilt with the daily snapshot (around 06:45 UTC).
 
 - If `chains_flipped_today` is empty and the user did not ask for current APYs or spreads: report the regime labels and stop. Do not pay.
@@ -36,6 +38,7 @@ The JSON gives, per chain, today's `regime` and `flipped_today`, plus `chains_fl
 | `GET https://zap-usdc-hurdle.fly.dev/v1/usdc-park?amount_usdc=...` | $0.01 USDC |
 | `GET https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle/decision?role=lp_usdc\|allocator_aero` | $0.03 USDC |
 | `GET https://zap-usdc-hurdle.fly.dev/v1/aero/check-deposit?pool=...&amount_usdc=...` | $0.05 USDC |
+| `GET https://zap-usdc-hurdle.fly.dev/v1/ping` (wallet test: returns ok, regime labels and paid route prices) | $0.001 USDC |
 
 `/v1/usdc-rwa-hurdle` defaults to `chain=base`. An invalid `chain` returns HTTP 400 and is never charged. Errors and empty results are not charged.
 
@@ -87,6 +90,10 @@ Example client config:
   }
 }
 ```
+
+One-click install: [Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=zap-capital-yields&config=eyJ1cmwiOiJodHRwczovL3phcC11c2RjLWh1cmRsZS5mbHkuZGV2L21jcCJ9), [VS Code](vscode:mcp/install?%7B%22name%22%3A%22zap-capital-yields%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fzap-usdc-hurdle.fly.dev%2Fmcp%22%7D), or Claude Code: `claude mcp add --transport http zap-capital-yields https://zap-usdc-hurdle.fly.dev/mcp`.
+
+The free `get_regime` tool returns today's regime label per chain and `chains_flipped_today` with no payment.
 
 Paid MCP tools return a PaymentRequired result when unpaid; sign it with your own wallet and repeat the call with the signed payload in `params._meta["x402/payment"]`.
 
