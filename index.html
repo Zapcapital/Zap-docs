@@ -37,6 +37,7 @@ footer{margin-top:3rem;font-size:.85rem;color:#555}
 <li><a href="/openapi.json">OpenAPI 3.1 spec</a> for the static data endpoints.</li>
 <li><a href="/.well-known/agent-card.json">Agent Card</a> (A2A discovery metadata).</li>
 <li><a href="/skill.md">Agent Skill (skill.md)</a>: drop-in skill for Claude Code, Cursor, OpenClaw and Coinbase AgentKit. Poll the free regime trigger, then pay for x402 data only when needed.</li>
+<li><a href="https://github.com/Zapcapital/Zap-docs/tree/main/examples/agentkit-x402">AgentKit / x402 example</a>: runnable Node.js example that polls the free regime trigger and pays via x402 only on a flip or before a USDC deposit, with a no-spend dry run.</li>
 </ul>
 <h2 id="connect-mcp">Connect MCP in one click</h2>
 <p>Remote MCP server (streamable HTTP): <code>https://zap-usdc-hurdle.fly.dev/mcp</code>. The free <code>get_regime</code> tool returns today's DeFi vs RWA regime label per chain and which chains flipped, with no payment. Paid tools charge per call in USDC on Base via x402.</p>
