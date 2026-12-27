@@ -38,7 +38,7 @@ Updated daily around **06:45 UTC**, after the free Aero file.
 | `GET https://zap-usdc-hurdle.fly.dev/schema.json` | Free | JSON Schema (draft 2020-12) |
 | `GET https://zap-usdc-hurdle.fly.dev/openapi.json` | Free | OpenAPI 3.1 |
 
-Payment is [x402](https://docs.cdp.coinbase.com/x402): an unpaid call returns HTTP 402. Settlement is USDC on Base (`eip155:8453`) to `0x7773d4b6eaEAA83f959d07D9Efac5026d59d37e1`. No API key and no account.
+Payment is [x402](https://docs.cdp.coinbase.com/x402): an unpaid call returns HTTP 402. Settlement is USDC on Base (`eip155:8453`) to `0xaa7aFBDeAB4D33949777d834E201E9D44346c862`. No API key and no account.
 
 The endpoint is listed in the [CDP x402 Bazaar](https://docs.cdp.coinbase.com/x402/bazaar) (search for `Zap USDC Hurdle`).
 
