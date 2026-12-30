@@ -29,7 +29,7 @@
     {
       "id": "base-aero-daily-snapshot",
       "name": "Base Aero Daily Pool & Gauge Snapshot",
-      "description": "Retrieve the daily Base Aero snapshot (JSON/CSV/Schema/Index) for top 50 pools by Allocation Power, with verified pool/gauge/voting-rewards addresses, 24h time-weighted fee_pct, volume_24h_usd, gross_swap_fees_24h_usd_est, and TVL. OpenAPI spec: https://docs.zap.capital/openapi.json.",
+      "description": "Retrieve the daily Base Aero snapshot (JSON/CSV/Schema/Index) for top 50 pools by Allocation Power, with verified pool/gauge/allocation-rewards addresses, 24h time-weighted fee_pct, volume_24h_usd, gross_swap_fees_24h_usd_est, and TVL. OpenAPI spec: https://docs.zap.capital/openapi.json.",
       "tags": [
         "aero",
         "base",

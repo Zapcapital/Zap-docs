@@ -20,6 +20,7 @@ Optional: `top=1..50`. A missing or invalid `role`, or an out-of-range `top`, re
 ## Price and free calls
 
 - **$0.03 per call**, USDC on Base, via x402.
+- Payment options: x402 (USDC on Base), MPP on Base (USDC), or MPP on native Tempo mainnet (chain 4217, OUSD or USDC.e). MCP: https://zap-usdc-hurdle.fly.dev/mcp. payTo on all rails: 0xaa7aFBDeAB4D33949777d834E201E9D44346c862. All routes and prices: https://zap-usdc-hurdle.fly.dev/pricing.md
 - The first **3 calls per wallet are free**, for the lifetime of that wallet (no daily reset). Sign the Sign-In-With-X challenge returned with the 402 and send it in the `SIGN-IN-WITH-X` header. Use a normal (externally owned) wallet. Smart-contract wallets aren't supported yet.
 - Counted per wallet across both roles, and only on HTTP 200.
 

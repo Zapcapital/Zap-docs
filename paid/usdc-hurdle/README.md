@@ -40,6 +40,8 @@ Updated daily around **06:45 UTC**, after the free Aero file.
 
 Payment is [x402](https://docs.cdp.coinbase.com/x402): an unpaid call returns HTTP 402. Settlement is USDC on Base (`eip155:8453`) to `0xaa7aFBDeAB4D33949777d834E201E9D44346c862`. No API key and no account.
 
+Payment options: x402 (USDC on Base), MPP on Base (USDC), or MPP on native Tempo mainnet (chain 4217, OUSD or USDC.e). MCP: https://zap-usdc-hurdle.fly.dev/mcp. payTo on all rails: 0xaa7aFBDeAB4D33949777d834E201E9D44346c862. All routes and prices: https://zap-usdc-hurdle.fly.dev/pricing.md
+
 The endpoint is listed in the [CDP x402 Bazaar](https://docs.cdp.coinbase.com/x402/bazaar) (search for `Zap USDC Hurdle`).
 
 A copy of the schema is also at [`schema-0.2.json`](./schema-0.2.json) on this docs path.

@@ -57,7 +57,22 @@ footer{margin-top:3rem;font-size:.85rem;color:#555}
 <li><a href="/paid/decision/">Decision route</a>: two separate questions (liquidity, and allocator yield). $0.03 per call, USDC on Base via x402, with 3 free signed calls per wallet (shared with Park Check and Checked Deposit). Free <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-hurdle/decision/sample">sample</a>.</li>
 <li><a href="/paid/park/">USDC Park Check</a>: a stated USDC size, compared with Base lending and Aero pool fee yield after that deposit. $0.01 per call, USDC on Base via x402, sharing the 3 free signed calls with Decision and Checked Deposit. Free <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-park/sample?amount_usdc=25000&amp;top=3">sample</a>.</li>
 <li><a href="/paid/check-deposit/">Checked Deposit</a>: one Aero pool and a USDC amount; market-wide checks, a go / caution / no_go label, an unsigned plan and a fork simulation of that plan. $0.05 per call, USDC on Base via x402, sharing the 3 free signed calls with Decision and Park Check. <a href="https://zap-usdc-hurdle.fly.dev/schema-check-deposit.json">Schema</a>.</li>
+<li><a href="https://zap-usdc-hurdle.fly.dev/v1/allocate-check">allocate-check</a>: <code>GET /v1/allocate-check?chain=base&amp;amount_usd=25000&amp;horizon_days=30</code>. Per-deposit allocation check for a USDC amount on one chain: regime label, allocation data label, benchmark APYs, spread and gross spread estimate. $0.002 per call.</li>
+<li><a href="https://zap-usdc-hurdle.fly.dev/v1/protocol-risk">protocol-risk</a>: <code>GET /v1/protocol-risk?protocol=aave-v3&amp;chain=base</code>. Protocol or contract lookup (or ?address=0x...): DeFiLlama TVL, 1d/7d TVL change, audits, proxy/contract checks and a pass / warn / unknown flag. $0.002 per call.</li>
+<li><a href="https://zap-usdc-hurdle.fly.dev/v1/wallet-profile">wallet-profile</a>: <code>GET /v1/wallet-profile?address=0x...&amp;chain=base</code>. EVM wallet profile: contract or EOA, transaction count, native and USDC balances, and active Base USDC venues. $0.002 per call.</li>
+<li><a href="https://zap-usdc-hurdle.fly.dev/v1/domain-enrich">domain-enrich</a>: <code>GET /v1/domain-enrich?domain=zap.capital</code>. Company domain lookup: title, description, social links, pricing/docs links and agent-readiness checks. $0.002 per call.</li>
+<li><a href="https://zap-usdc-hurdle.fly.dev/v1/mpp-x402-check">mpp-x402-check</a>: <code>GET /v1/mpp-x402-check?url=https://example.com/paid</code>. Payment-rail check for one URL: whether it returns an MPP and/or x402 HTTP 402 challenge, accepted payment options, latency and origin discovery. $0.002 per call.</li>
+<li><a href="https://zap-usdc-hurdle.fly.dev/v1/ping">ping</a>: <code>GET /v1/ping</code>. Wallet-test route returning ok, today's DeFi vs RWA regime labels and paid route prices. $0.001 per call.</li>
 </ul>
+<h2 id="payments">Payments and access</h2>
+<ul>
+<li><strong>x402 (x402 v2):</strong> USDC on Base (chain 8453, <code>eip155:8453</code>). The HTTP 402 response includes a <code>PAYMENT-REQUIRED</code> header; pay the quote and retry with <code>PAYMENT-SIGNATURE</code>.</li>
+<li><strong>MPP (Machine Payments Protocol) on Base:</strong> USDC on Base (chain 8453), method <code>evm</code>.</li>
+<li><strong>MPP on Tempo:</strong> native Tempo mainnet (chain 4217), method <code>tempo</code>, using OUSD or USDC.e.</li>
+<li><strong>MCP:</strong> remote MCP server (streamable HTTP) at <code>https://zap-usdc-hurdle.fly.dev/mcp</code>. Paid MCP tools charge per call in USDC on Base via x402.</li>
+</ul>
+<p>The same per-call prices apply to every payment rail. Settlement address (payTo) on all rails: <code>0xaa7aFBDeAB4D33949777d834E201E9D44346c862</code>.</p>
+<p>For MPP, an unpaid call returns MPP challenges in <code>WWW-Authenticate: Payment</code>; pay one challenge with an MPP client and retry the same request with <code>Authorization: Payment &lt;credential&gt;</code>. No API key and no account.</p>
 <h2 id="service-levels">Service levels</h2>
 <p>Zap Data aims for 99% monthly uptime on all paid routes. Live status and incident history are published at <a href="https://stats.uptimerobot.com/x7PxTTihmA">Zap Capital API Status</a>.</p>
 <ul>

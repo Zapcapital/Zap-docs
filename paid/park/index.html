@@ -36,6 +36,7 @@ footer{margin-top:3rem;font-size:.85rem;color:#555}
 <h2>Price and free calls</h2>
 <ul>
 <li><strong>$0.01 per call</strong>, USDC on Base, via x402 v2. An unsigned call returns HTTP 402.</li>
+<li>Payment options: x402 (USDC on Base), MPP on Base (USDC), or MPP on native Tempo mainnet (chain 4217, OUSD or USDC.e). <a href="https://zap-usdc-hurdle.fly.dev/mcp">MCP</a>. payTo on all rails: <code>0xaa7aFBDeAB4D33949777d834E201E9D44346c862</code>. See <a href="/#payments">payments and access</a>.</li>
 <li>The first <strong>3 calls per wallet are free</strong>, for the lifetime of that wallet (no daily reset). These are the same 3 free Sign-In-With-X calls as the <a href="/paid/decision/">Decision route</a> (shared counter, also used by Checked Deposit). Sign the challenge in the 402 JSON body at <code>extensions["sign-in-with-x"]</code> (a signature only, no payment and no sign-up) and send it in the <code>SIGN-IN-WITH-X</code> header. The <code>Payment-Required</code> header is the paid $0.01 quote only. Remaining calls are in <code>X-Free-Calls-Remaining</code>. After 3, the route asks for payment as normal. Use a normal (externally owned) wallet. Smart-contract wallets aren't supported yet.</li>
 </ul>
 <p>Updated daily around 06:45 UTC. <code>as_of.date_utc</code> and <code>block_number</code> say which snapshot you have.</p>

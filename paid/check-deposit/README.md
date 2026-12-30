@@ -13,6 +13,7 @@ A paid, machine-readable check for one Aero pool on Base and a USDC amount: mark
 ## Price and free calls
 
 - **$0.05 per call**, USDC on Base, via x402 v2.
+- Payment options: x402 (USDC on Base), MPP on Base (USDC), or MPP on native Tempo mainnet (chain 4217, OUSD or USDC.e). MCP: https://zap-usdc-hurdle.fly.dev/mcp. payTo on all rails: 0xaa7aFBDeAB4D33949777d834E201E9D44346c862. All routes and prices: https://zap-usdc-hurdle.fly.dev/pricing.md
 - Invalid input (HTTP 400) and chain, RPC or simulation failures, timeouts and busy answers (HTTP 502, 504, 503) are never charged.
 - The first **3 calls per wallet are free**, for the lifetime of that wallet (no daily reset). These are shared with the [Decision route](/paid/decision/) and [Park Check](/paid/park/). Sign the Sign-In-With-X challenge in the 402 JSON body and send it in the `SIGN-IN-WITH-X` header.
 
