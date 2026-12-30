@@ -58,6 +58,16 @@ footer{margin-top:3rem;font-size:.85rem;color:#555}
 <li><a href="/paid/park/">USDC Park Check</a>: a stated USDC size, compared with Base lending and Aero pool fee yield after that deposit. $0.01 per call, USDC on Base via x402, sharing the 3 free signed calls with Decision and Checked Deposit. Free <a href="https://zap-usdc-hurdle.fly.dev/v1/usdc-park/sample?amount_usdc=25000&amp;top=3">sample</a>.</li>
 <li><a href="/paid/check-deposit/">Checked Deposit</a>: one Aero pool and a USDC amount; market-wide checks, a go / caution / no_go label, an unsigned plan and a fork simulation of that plan. $0.05 per call, USDC on Base via x402, sharing the 3 free signed calls with Decision and Park Check. <a href="https://zap-usdc-hurdle.fly.dev/schema-check-deposit.json">Schema</a>.</li>
 </ul>
+<h2 id="service-levels">Service levels</h2>
+<p>Zap Data aims for 99% monthly uptime on all paid routes. Live status and incident history are published at <a href="https://stats.uptimerobot.com/x7PxTTihmA">Zap Capital API Status</a>.</p>
+<ul>
+<li><strong>No charge for failures.</strong> If a route returns an error, the call isn't charged.</li>
+<li><strong>Incidents.</strong> Outages longer than 15 minutes are posted on the status page, with a short note on the cause and fix within 24 hours.</li>
+<li><strong>Data freshness.</strong> Each response includes its data timestamp, so agents can check how current it is before acting.</li>
+<li><strong>Changes.</strong> Breaking changes to routes, prices or payment rails are announced at least 7 days ahead in the docs and on the status page.</li>
+<li><strong>Contact.</strong> <a href="mailto:info@zap.capital">info@zap.capital</a></li>
+</ul>
+<p>Informational only, not financial advice. These are service targets, not a contractual guarantee.</p>
 <h2>Company</h2>
 <ul>
 <li><a href="https://zap.capital">zap.capital</a></li>

@@ -26,6 +26,18 @@ Site: https://zap.capital
 
 - [Risks](https://zap.capital): DeFi and agent-driven systems involve significant risk of loss. Yields are not guaranteed. Not financial advice.
 
+## Service levels
+
+Zap Data aims for 99% monthly uptime on all paid routes. Live status and incident history are published at [Zap Capital API Status](https://stats.uptimerobot.com/x7PxTTihmA).
+
+- **No charge for failures.** If a route returns an error, the call isn't charged.
+- **Incidents.** Outages longer than 15 minutes are posted on the status page, with a short note on the cause and fix within 24 hours.
+- **Data freshness.** Each response includes its data timestamp, so agents can check how current it is before acting.
+- **Changes.** Breaking changes to routes, prices or payment rails are announced at least 7 days ahead in the docs and on the status page.
+- **Contact.** info@zap.capital
+
+Informational only, not financial advice. These are service targets, not a contractual guarantee.
+
 ## Data
 
 - [Aero daily fee and allocation snapshot (JSON)](https://docs.zap.capital/data/aero/latest.json): Free daily Base snapshot of top 50 Aero pools (Allocation Power per gauge, 24h mean fee rate, 24h volume, estimated gross swap fees, TVL, emission caps). [CSV](https://docs.zap.capital/data/aero/latest.csv) | [Schema](https://docs.zap.capital/data/aero/schema-0.2.json) | [Index](https://docs.zap.capital/data/aero/index.json) | [Overview](https://docs.zap.capital/data/aero/). Updated daily ~06:30 UTC. Optional client header: `X-Zap-Agent`. Informational only, not financial advice.
